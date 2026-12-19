@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="把阅读天数、署名和寄语做成 12 秒书塔动画。无需登录，浏览器本地导出无声 WebM。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23125542'/%3E%3Cpath d='M6 23h20M8 16h16M11 9h10' stroke='%23ffe799' stroke-width='4'/%3E%3C/svg%3E">
+<title>阅读打卡动画 · 星岸动效 Starshore Motion</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f3;color:#182d25;margin:auto;width:min(1060px,92%);font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;border-bottom:1px solid #cdd4cd}a{color:#145441;text-decoration:none;font-weight:bold}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}figure{margin:0;background:#e4e7df;border-radius:22px;padding:22px;align-self:start;position:sticky;top:10px}canvas{display:block;width:min(100%,420px);margin:auto;border-radius:12px;box-shadow:0 10px 22px #162e211e}h1{font-size:38px;line-height:1.2;margin:8px 0}p,details{font-size:14px;color:#53645e}small{font:13px monospace;color:#28634f}label{display:block;font-weight:600;font-size:14px;margin:10px 0}input,button{font:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cbd4ca;color:inherit}input{display:block;width:100%;margin-top:5px}input[type=color]{width:64px;height:42px;padding:4px}input[type=range]{padding:0;accent-color:#17583e;flex:1;min-width:0}button,summary{cursor:pointer}button:disabled{opacity:.6;cursor:wait}nav{margin-top:20px;font-size:14px}nav span{font:12px monospace}.go{background:#125740;color:white;flex:1}details{margin-top:15px}#msg{min-height:23px}#msg a{text-decoration:underline} @media(max-width:740px){main{display:flex;flex-direction:column;gap:20px}figure{position:static;width:100%;padding:14px}canvas{width:min(100%,265px)}h1{font-size:30px}}
+input:focus-visible,button:focus-visible{outline:3px solid #34725c;outline-offset:2px}
+#days{font-size:20px;color:#125740;background:#f2faf4;font-weight:700}
+@media(max-width:740px){header strong{font-size:13px}nav{gap:6px}nav button{padding:8px}nav span{font-size:11px}figure{padding:12px}main{margin:15px 0}label{min-width:0}input{font-size:16px}}
+header{flex-wrap:wrap}header strong{color:#10513f;letter-spacing:-.02em}header small{font:500 13px system-ui} @media(max-width:440px){header small{font-size:11px}header{gap:4px}}
+</style>
+<header><strong>Starshore Motion　星岸动效</strong><small>复现实验室 · 003</small></header>
+<main><figure><canvas width="864" height="1080" aria-label="阅读打卡动画预览"></canvas><nav><button id="play">从头播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
+<section><small>阅读记录　 /　 12 秒　 /　 4:5</small><h1>把阅读天数叠成一座书塔</h1>
+<p>把 42 换成你的阅读天数，写一句给明天的自己。点击「从头播放」看完整动画。</p>
+<form onsubmit="return false"><label>累计阅读天数（1–9999）<input id="days" type="number" min="1" max="9999" required value="42"></label>
+<label>署名<input id="brand" maxlength="20" value="我的阅读手记"></label>
+<label>开场标题<input id="hook" maxlength="16" value="每天读一点"></label>
+
+<label>最后一句<input id="cta" maxlength="20" value="明天，继续翻一页。"></label>
+<div class="row"><label>封面色<input id="color" type="color" value="#3759de"></label><label style="flex:1">记录周期<input id="period" maxlength="22" value="我的阅读记录"></label></div>
+<div class="row"><button type="button" id="reset">恢复示例</button><button type="button" class="go" id="save">导出无声 WebM ↓</button></div></form>
+<p id="msg" role="status">无需登录 · 仅在本机处理。请用新版桌面 Chrome 导出，刷新前记得保存。</p>
+<details><summary>这个动画如何制作？</summary>原创插画动画。用缓动曲线驱动计数，书本依次落下回弹，最后一段显示寄语。动画未读取任何阅读平台的数据。请用桌面 Chrome 保持前台导出，输出 864 × 1080 无声 WebM。</details></section></main>
+<script src="export.js"></script><script src="player.js"></script><script src="reading.js"></script></html>
