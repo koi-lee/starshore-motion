@@ -1,10 +1,13 @@
 # Starshore Motion · 星岸动效
 
-Create a 12-second WebM in desktop Chrome. Pick a template, change the words, and export locally. No account, API key or build step. The letter includes optional music.
+Create a 12-second WebM in desktop Chrome. Pick a template, change the words, and export locally. No build step. Live GitHub data requires Python 3.10+ and curl on your computer. The letter includes optional music.
 
 [**Open gallery · 在线试做**](https://www.starshoreai.com/motion/gallery/?utm_source=github&utm_medium=referral&utm_campaign=motion_gallery&utm_content=readme)　·　[Download ZIP · 下载源码](https://github.com/koi-lee/starshore-motion/archive/refs/heads/main.zip)　·　[中文指南](#中文指南)
 
 <table>
+<tr><td colspan="2" align="center"><b>006 · GitHub contribution calendar / 年度贡献墙</b><br>
+<a href="https://www.starshoreai.com/motion/contributions/"><img src="contributions/preview.gif" width="288" alt="GitHub 贡献墙模拟数据"></a><br>
+<a href="https://www.starshoreai.com/motion/contributions/">Try demo · 试播示例</a> · <a href="#local-calendar-setup">Use your data · 本地查询</a> · <a href="contributions/calendar.js">Code · 源码</a></td></tr>
 <tr>
 <td align="center" width="50%"><b>004 · City postcard / 四季天气卡</b><br><a href="https://www.starshoreai.com/motion/weather/"><img src="weather/preview.gif" width="320" alt="004 · City postcard / 四季天气卡"></a><br><a href="https://www.starshoreai.com/motion/weather/">Try it · 试做</a> · <a href="weather/weather.js">Code · 源码</a></td>
 <td align="center" width="50%"><b>005 · Paper letter / 碎纸来信</b><br><a href="https://www.starshoreai.com/motion/letter/"><img src="letter/preview.gif" width="320" alt="005 · Paper letter / 碎纸来信"></a><br><a href="https://www.starshoreai.com/motion/letter/">Try it · 试做</a> · <a href="letter/letter.js">Code · 源码</a></td>
@@ -15,6 +18,12 @@ Create a 12-second WebM in desktop Chrome. Pick a template, change the words, an
 </tr>
 </table>
 
+## Local calendar setup
+
+Open `contributions/index.html` to export a simulated calendar offline. For real counts, run `python3 run_calendar.py` from the project root with Python 3.10+ and curl. Open http://127.0.0.1:19650/contributions/ on the same computer. Stop with Ctrl+C. Keep this helper local. Each process allows 10 upstream requests per rolling minute and two at once. Cached calendars remain available for five minutes. A GitHub 429 pauses new upstream requests for one minute.
+
+打开 `contributions/index.html` 可离线导出模拟样片。如需真实数据，在项目根目录运行 `python3 run_calendar.py`，用同一台电脑访问终端显示的本地地址。需 Python 3.10+ 和 curl，无需 GitHub 登录，按 Ctrl+C 停止。仅按需读取 GitHub 免登录可见的贡献日期和计数，可能含个人选择公开的私有贡献数量，分享前核对。每格一天，每列一周，两排从左往右接续。可选方格、光点或音柱，按本次峰值分档，不能跨人比较。最长连续天数只在日历范围内计算。
+
 ## Try it in desktop Chrome
 
 The editor is in Chinese. Click any animation above to open it.
@@ -23,13 +32,13 @@ The editor is in Chinese. Click any animation above to open it.
 - **Product teaser** — Replace the product name, question, benefit and call to action. Check the URL in the final frame.
 - **Postcard** — Choose 巴黎 (Paris), then 秋 (autumn) under 景观季节. Press 播放 (play). Watch the lamps come on by the Seine. Choose 飘雪 (snow) to switch to winter. Edit 寄语 to leave a note.
 - **Reading** — Change 累计阅读天数 from 42 to 68. Scrub to 10 seconds to check the number. The seven books are decorative.
-- **Export** — Click the WebM export button and keep the tab visible. Save your video before refreshing. All four examples render locally at 864 × 1080, 30 fps for 360 frames. The GIFs above are reduced previews.
+- **Export** — Click the WebM export button and keep the tab visible. Save your video before refreshing. All five examples render locally at 864 × 1080, 30 fps for 360 frames. The GIFs above are reduced previews.
 
 To work offline, unzip the whole project and open `gallery/index.html`. Keep the folder structure intact. Export requires WebCodecs with VP8 encoding.
 
 ## 中文指南
 
-点击上方动图就能开始。也可以下载源码，完整解压后用新版桌面 Chrome 打开 `gallery/index.html`。无需登录，输入内容和视频都在浏览器本地处理。
+点击上方动图就能开始。也可以下载源码，完整解压后用新版桌面 Chrome 打开 `gallery/index.html`。5 款模板均可免登录试做。真实日历需通过本机服务查询 GitHub，视频在浏览器本地生成。
 
 - **碎纸来信**　写两行给未来的自己，点「从头播放」试听。取消配乐后导出静音版。
 - **新品预告**　换上自己的产品名、开场问题、卖点和行动提示，拖到第 10 秒检查网址。

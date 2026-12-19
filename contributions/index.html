@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="把贡献日历做成 12 秒短片。无需登录，浏览器本地导出无声 WebM。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23125542'/%3E%3Cpath d='M6 23h20M8 16h16M11 9h10' stroke='%23ffe799' stroke-width='4'/%3E%3C/svg%3E">
+<title>GitHub 贡献日历 · 星岸动效 Starshore Motion</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f3;color:#182d25;margin:auto;width:min(1060px,92%);font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;border-bottom:1px solid #cdd4cd}a{color:#145441;text-decoration:none;font-weight:bold}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}figure{margin:0;background:#e4e7df;border-radius:22px;padding:22px;align-self:start;position:sticky;top:10px}canvas{display:block;width:min(100%,420px);margin:auto;border-radius:12px;box-shadow:0 10px 22px #162e211e}h1{font-size:38px;line-height:1.2;margin:8px 0}p,details{font-size:14px;color:#53645e}small{font:13px monospace;color:#28634f}label{display:block;font-weight:600;font-size:14px;margin:10px 0}input,button{font:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cbd4ca;color:inherit}input{display:block;width:100%;margin-top:5px}input[type=color]{width:64px;height:42px;padding:4px}input[type=range]{padding:0;accent-color:#17583e;flex:1;min-width:0}button,summary{cursor:pointer}button:disabled{opacity:.6;cursor:wait}nav{margin-top:20px;font-size:14px}nav span{font:12px monospace}.go{background:#125740;color:white;flex:1}details{margin-top:15px}#msg{min-height:23px}#msg a{text-decoration:underline} @media(max-width:740px){main{display:flex;flex-direction:column;gap:20px}figure{position:static;width:100%;padding:14px}canvas{width:min(100%,265px)}h1{font-size:30px}}
+input:focus-visible,button:focus-visible{outline:3px solid #34725c;outline-offset:2px}
+#days{font-size:20px;color:#125740;background:#f2faf4;font-weight:700}
+@media(max-width:740px){header strong{font-size:13px}nav{gap:6px}nav button{padding:8px}nav span{font-size:11px}figure{padding:12px}main{margin:15px 0}label{min-width:0}input{font-size:16px}}
+header{flex-wrap:wrap}header strong{color:#10513f;letter-spacing:-.02em}header small{font:500 13px system-ui} @media(max-width:440px){header small{font-size:11px}header{gap:4px}}
+</style>
+<header><strong>Starshore Motion</strong><a href="../gallery/index.html">全部作品 ↗</a></header><main><figure><canvas width="864" height="1080" aria-label="年度贡献日历预览"></canvas><nav><button id="play">从头播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
+<section><small>006　/　GITHUB　·　12 秒</small><h1>把一年的贡献点亮</h1>
+<p>每个标记代表一天，按周从上到下排列。统计含提交、议题等活动，不等同于代码提交数。</p>
+<label>动画风格<select id="theme" style="display:block;width:100%;padding:12px;border:1px solid #acc6be;border-radius:10px;font:inherit;background:white;color:#14372d">
+<option value="jade">松绿 · 方格</option><option value="orbit">星夜 · 光点</option><option value="amber">日落 · 音柱</option></select></label>
+<form><label>GitHub 用户名<input id="user" maxlength="39" placeholder="例如 octocat" autocomplete="off" required></label>
+<div class="row"><button class="go" id="load">读取贡献日历</button><button id="reset" type="button">看示例</button></div></form>
+<p id="state" role="status"></p><button class="go" type="button" id="save">导出 12 秒 WebM</button><p id="msg" role="status"></p>
+<details><summary>数据来源与隐私</summary>点击读取后，本机仅访问 GitHub 免登录可见的贡献日历，可能含用户选择公开的私有贡献数量。结果在内存中复用 5 分钟。不会读取仓库名和提交内容。视频含用户名和统计，分享前请核对。刷新清空编辑器。使用新版桌面 Chrome，导出期间保持前台。</details>
+</section></main><script src="../export.js"></script><script src="calendar.js"></script></html>
