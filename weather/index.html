@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>微缩城市天气卡 · 复现实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f3;color:#182d25;margin:auto;width:min(1060px,92%);font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;border-bottom:1px solid #cdd4cd}a{color:#145441;text-decoration:none;font-weight:bold}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}figure{margin:0;background:#e4e7df;border-radius:22px;padding:22px;align-self:start;position:sticky;top:10px}canvas{display:block;width:min(100%,420px);margin:auto;border-radius:12px;box-shadow:0 10px 22px #162e211e}h1{font-size:38px;line-height:1.2;margin:8px 0}p,details{font-size:14px;color:#53645e}small{font:13px monospace;color:#28634f}label{display:block;font-weight:600;font-size:14px;margin:10px 0}input,button{font:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cbd4ca;color:inherit}input{display:block;width:100%;margin-top:5px}input[type=color]{width:64px;height:42px;padding:4px}input[type=range]{padding:0;accent-color:#17583e;flex:1;min-width:0}button,summary{cursor:pointer}button:disabled{opacity:.6;cursor:wait}nav{margin-top:20px;font-size:14px}nav span{font:12px monospace}.go{background:#125740;color:white;flex:1}details{margin-top:15px}#msg{min-height:23px}#msg a{text-decoration:underline} @media(max-width:740px){main{display:flex;flex-direction:column;gap:20px}figure{position:static;width:100%;padding:14px}canvas{width:min(100%,265px)}h1{font-size:30px}}
+select,textarea{box-sizing:border-box;width:100%;border:1px solid #cbd4ca;border-radius:9px;padding:10px;background:white;color:inherit;font:inherit}textarea{height:9em}summary{font-weight:650;color:#145441}aside{padding:12px 16px;background:#e7efe8;border-radius:12px;font-size:14px}aside a{text-decoration:underline}h1{font-size:32px}#cities button[aria-pressed=true]{background:#123e40;color:white}#result{padding:14px;border-radius:14px;background:#e4eee7;margin-bottom:14px}
+#result p{margin:6px 0}#result .row{flex-wrap:wrap;justify-content:start}
+#result button,#copy{font-size:14px;padding:8px 11px}#copy{background:transparent;border-color:#8ba59b}
+#manual{font-size:14px}dialog{border:0;background:#fcfbf6;border-radius:16px;width:min(92vw,430px)}dialog::backdrop{background:#102521b8}video{width:100%;max-height:70vh;display:block;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<header><a href="../index.html">← 阅读书塔</a><small>004　/　CITY WEATHER</small></header>
+<main><figure><canvas width="864" height="1080" aria-label="微缩城市天气卡预览"></canvas><nav><button id="play">播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
+<section><small>历史热门案例　/　12 秒　/　4:5</small><h1>把天气做成城市明信片</h1>
+<aside><a href="https://x.com/PavolRusnak/status/1995165498774802607" target="_blank" rel="noreferrer">布拉格示例帖 ↗</a><br>原帖用 Nano Banana Pro 生成静态城市图。这里用代码画了一座河畔小镇，加上行船、流云和天气变化。</aside>
+<p>杭州、东京、巴黎可切换四季，选飘雪会切换到冬景。其他城市可导入自己的城市图。播放可看暮色与灯火，天气手动填写。</p>
+<div id="cities" style="display:flex;gap:6px;flex-wrap:wrap"></div><p id="scene" role="status"></p>
+<details style="margin-bottom:14px"><summary>制作自己的 AI 城市景观</summary>
+<p>先在下方填写城市。复制提示词到 <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">ChatGPT ↗</a> 或其他图像工具生成图片，再保存并导入。外部工具可能收费。</p>
+<textarea id="prompt" readonly aria-label="城市景观提示词"></textarea><button id="copy">复制提示词</button><p id="feedback" role="status"></p>
+<label>导入当前城市的景观图<input style="max-width:100%" type="file" id="art" accept="image/png,image/jpeg,image/webp"></label>
+<p>推荐横向透明 PNG，最大 10 MB。图片仅保留在本页，再次导入会替换上一张。切回原城市可继续使用。</p>
+<button id="removeArt" hidden>移除导入图</button><p id="artStatus" role="status"></p></details>
+<form onsubmit="return false">
+<label id="seasonRow">景观季节<select id="season"><option>春</option><option>夏</option><option>秋</option><option selected>冬</option></select></label>
+<div class="row"><label style="flex:1">城市<input id="city" maxlength="16" value="杭州"></label><label style="flex:1">日期<input id="date" maxlength="18" value="想象中的冬天"></label></div>
+<div class="row"><label style="flex:1">天气<select id="sky"><option>晴天</option><option>小雨</option><option selected>飘雪</option></select></label><label style="flex:1">气温（°C）<input id="temp" type="number" min="-90" max="60" required value="-2"></label></div>
+<label>寄语<input id="note" maxlength="22" value="想和你一起看西湖初雪"></label>
+<div class="row"><button type="button" id="reset">恢复示例</button><button type="button" class="go" id="save">导出无声 WebM ↓</button></div>
+</form>
+<p id="msg" role="status">成片长 12 秒。保持前台，刷新会清空修改。</p><div id="result" hidden>
+<div class="row"><button id="review">查看成片</button><button class="go" id="share" hidden>分享视频</button></div>
+<p id="shareNote" role="status"></p></div>
+<dialog id="viewer"><div class="row"><strong>刚导出的视频</strong><button id="closeVideo">关闭</button></div><video controls playsinline></video></dialog>
+<details><summary>来源、复现步骤与成本</summary>
+<p>① 将街区、河流和房屋投影为菱形小岛。② 三座城市按季节换图，天气控制天空和雨雪，导入图保持原样。③ 导出画布，输出 864 × 1080 WebM。预览与导出不调用付费接口，不含开发时间及设备成本。外部模型可能另计费。</p>
+<p>保留了城市、天气与微缩构图。地标为简化插画，周边街区为虚构场景。未读取定位或复用原帖图像。本站导出仅含本地插画。</p></details></section></main>
+<script src="export.js"></script><script src="player.js"></script><script src="inputs/hangzhou.js"></script><script src="inputs/cities.js"></script><script src="dusk.js"></script><script src="weather.js"></script></html>
