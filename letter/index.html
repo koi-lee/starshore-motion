@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="把一句话拼成 12 秒海上明信片，支持带配乐或静音导出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23125542'/%3E%3Cpath d='M6 23h20M8 16h16M11 9h10' stroke='%23ffe799' stroke-width='4'/%3E%3C/svg%3E">
+<title>碎纸来信 · 星岸动效</title><style>
+*{box-sizing:border-box}body{background:#f8f7f3;color:#182d25;margin:auto;width:min(1060px,92%);font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;border-bottom:1px solid #cdd4cd}a{color:#145441;text-decoration:none;font-weight:bold}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}figure{margin:0;background:#e4e7df;border-radius:22px;padding:22px;align-self:start;position:sticky;top:10px}canvas{display:block;width:min(100%,420px);margin:auto;border-radius:12px;box-shadow:0 10px 22px #162e211e}h1{font-size:38px;line-height:1.2;margin:8px 0}p,details{font-size:14px;color:#53645e}small{font:13px monospace;color:#28634f}label{display:block;font-weight:600;font-size:14px;margin:10px 0}input,button{font:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cbd4ca;color:inherit}input{display:block;width:100%;margin-top:5px}input[type=color]{width:64px;height:42px;padding:4px}input[type=range]{padding:0;accent-color:#17583e;flex:1;min-width:0}button,summary{cursor:pointer}button:disabled{opacity:.6;cursor:wait}nav{margin-top:20px;font-size:14px}nav span{font:12px monospace}.go{background:#125740;color:white;flex:1}details{margin-top:15px}#msg{min-height:23px}#msg a{text-decoration:underline} @media(max-width:740px){main{display:flex;flex-direction:column;gap:20px}figure{position:static;width:100%;padding:14px}canvas{width:min(100%,265px)}h1{font-size:30px}}
+input:focus-visible,button:focus-visible{outline:3px solid #34725c;outline-offset:2px}
+#days{font-size:20px;color:#125740;background:#f2faf4;font-weight:700}
+@media(max-width:740px){header strong{font-size:13px}nav{gap:6px}nav button{padding:8px}nav span{font-size:11px}figure{padding:12px}main{margin:15px 0}label{min-width:0}input{font-size:16px}}
+header{flex-wrap:wrap}header strong{color:#10513f;letter-spacing:-.02em}header small{font:500 13px system-ui} @media(max-width:440px){header small{font-size:11px}header{gap:4px}}
+#more{margin:12px 0 20px}#more summary{font-weight:600;color:#145441}
+#result{padding:14px;border-radius:14px;background:#e4eee7;margin-bottom:14px}
+#result p{margin:6px 0}#result .row{flex-wrap:wrap;justify-content:start}
+#result button,#copy{font-size:14px;padding:8px 11px}#copy{background:transparent;border-color:#8ba59b}
+#manual{font-size:14px}dialog{border:0;background:#fcfbf6;border-radius:16px;width:min(92vw,430px)}dialog::backdrop{background:#102521b8}video{width:100%;max-height:70vh;display:block;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<header><a href="../gallery/index.html">← 星岸动效作品库</a><small>复现实验室 · 005</small></header>
+<main><figure><canvas width="864" height="1080" aria-label="碎纸来信预览"></canvas><nav><button id="play">从头播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
+<section><small>碎纸来信　 /　 12 秒　 /　 4:5</small><h1>把一句话，藏进海里</h1>
+<p>先写下收信人，再点「从头播放」。海风吹散信封，纸片翻过来，拼出你的寄语。</p>
+<form onsubmit="return false">
+<label>写给谁<input id="to" maxlength="14" value="给明年的我"></label>
+<label>第一行<input id="line" maxlength="12" value="把没说完的话"></label>
+<label>第二行<input id="end" maxlength="12" value="寄给下一次日出。"></label>
+<label>落款<input id="who" maxlength="16" value="十二月 · 海边"></label>
+<label style="display:flex;gap:10px;align-items:center;padding:12px;background:#e4eee7;border-radius:12px"><input style="width:auto;margin:0;accent-color:#125740" type="checkbox" id="music" checked>海风来信 · 配乐与纸张声</label>
+<audio id="track" preload="auto" src="sea.ogg"></audio><p>点「从头播放」试听。取消勾选后，预览和导出都会静音。</p>
+<div class="row"><button type="button" id="reset">恢复示例</button><button type="button" class="go" id="save">导出带声 WebM ↓</button></div></form>
+<p id="msg" role="status">无需登录 · 仅在本机处理。请用新版桌面 Chrome 导出，刷新前记得保存。</p>
+<div id="result" hidden>
+<div class="row"><button id="review">查看成片</button><button class="go" id="share" hidden>分享视频</button></div>
+<p id="shareNote" role="status"></p></div>
+<dialog id="viewer"><div class="row"><strong>刚导出的视频</strong><button id="closeVideo">关闭</button></div><video controls playsinline></video></dialog>
+<details><summary>灵感与做法</summary>灵感来自 Thijs 的碎纸复原演示。本页先绘制原创海报，再把纸片按预定路径拼回。不读取扫描件，不调用 AI，不恢复真实文件。导出 864 × 1080 WebM，可选原创配乐。</details></section></main>
+<script src="music.js"></script><script src="export.js"></script><script src="player.js"></script><script src="letter.js"></script></html>

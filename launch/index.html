@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>产品发布动画 · 复现实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f3;color:#182d25;margin:auto;width:min(1060px,92%);font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;border-bottom:1px solid #cdd4cd}a{color:#145441;text-decoration:none;font-weight:bold}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}figure{margin:0;background:#e4e7df;border-radius:22px;padding:22px;align-self:start;position:sticky;top:10px}canvas{display:block;width:min(100%,420px);margin:auto;border-radius:12px;box-shadow:0 10px 22px #162e211e}h1{font-size:38px;line-height:1.2;margin:8px 0}p,details{font-size:14px;color:#53645e}small{font:13px monospace;color:#28634f}label{display:block;font-weight:600;font-size:14px;margin:10px 0}input,button{font:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cbd4ca;color:inherit}input{display:block;width:100%;margin-top:5px}input[type=color]{width:64px;height:42px;padding:4px}input[type=range]{padding:0;accent-color:#17583e;flex:1;min-width:0}button,summary{cursor:pointer}button:disabled{opacity:.6;cursor:wait}nav{margin-top:20px;font-size:14px}nav span{font:12px monospace}.go{background:#125740;color:white;flex:1}details{margin-top:15px}#msg{min-height:23px}#msg a{text-decoration:underline} @media(max-width:740px){main{display:flex;flex-direction:column;gap:20px}figure{position:static;width:100%;padding:14px}canvas{width:min(100%,265px)}h1{font-size:30px}}
+#result{padding:14px;border-radius:14px;background:#e4eee7;margin-bottom:14px}
+#result p{margin:6px 0}#result .row{flex-wrap:wrap;justify-content:start}
+#result button,#copy{font-size:14px;padding:8px 11px}#copy{background:transparent;border-color:#8ba59b}
+#manual{font-size:14px}dialog{border:0;background:#fcfbf6;border-radius:16px;width:min(92vw,430px)}dialog::backdrop{background:#102521b8}video{width:100%;max-height:70vh;display:block;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<header><a href="../gallery/index.html">← 星岸动效作品库</a><small>002　/　LAUNCH</small></header>
+<main><figure><canvas width="864" height="1080" aria-label="产品发布动画预览"></canvas><nav><button id="play">播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
+<section><small>新品预告　 /　 12 秒　 /　 4:5</small><h1>一句话介绍你的产品</h1><p>开场提问，接着亮出卖点，最后给观众一个行动提示。修改文字即可跳到对应镜头。</p>
+<form onsubmit="return false">
+<label>产品名<input id="brand" maxlength="24" value="AI Reset"></label>
+<label>01　开场问题<input id="hook" maxlength="22" value="额度几点恢复？"></label>
+<label>02　核心卖点<input id="value" maxlength="22" value="把 UTC 换成本地时间"></label>
+<label>03　行动提示<input id="cta" maxlength="22" value="算一算你的重置时间"></label>
+<div class="row"><label>品牌色<input id="color" type="color" value="#ffbc73"></label><label style="flex:1">片尾网址<input id="site" maxlength="40" value="aireset.dev"></label></div>
+<div class="row"><button type="button" id="reset">恢复示例</button><button type="button" class="go" id="save">导出无声 WebM ↓</button></div></form>
+<p id="msg" role="status">仅在本机处理。刷新会清空修改，导出期间请保持前台。</p><div id="result" hidden>
+<div class="row"><button id="review">查看成片</button><button class="go" id="share" hidden>分享视频</button></div>
+<p id="shareNote" role="status"></p></div>
+<dialog id="viewer"><div class="row"><strong>刚导出的视频</strong><button id="closeVideo">关闭</button></div><video controls playsinline></video></dialog>
+<details><summary>这个动画如何制作？</summary>原创示例。用代码绘制轨道、刻度和发光球体，三段分别持续 3.5、5 和 3.5 秒。无需生成模型或上传素材。适合功能预告，不演示真实操作。导出分辨率 864 × 1080，请使用桌面 Chrome。</details></section></main>
+<script src="export.js"></script><script src="player.js"></script><script src="launch.js"></script></html>
