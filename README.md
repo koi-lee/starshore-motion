@@ -1,11 +1,15 @@
 # Starshore Motion · 星岸动效
 
-Create a 12-second WebM in desktop Chrome. Pick a template, change the words, and export locally. No build step. Live GitHub data requires Python 3.10+ and curl on your computer. The letter includes optional music.
+Create a 12-second WebM in desktop Chrome. Pick a template, change the words, and export locally. No build step. Live GitHub data requires Python 3.10+ and curl on your computer. The Git recap and paper letter include optional music.
 
 [**Open gallery · 在线试做**](https://www.starshoreai.com/motion/gallery/?utm_source=github&utm_medium=referral&utm_campaign=motion_gallery&utm_content=readme)　·　[Download ZIP · 下载源码](https://github.com/koi-lee/starshore-motion/archive/refs/heads/main.zip)　·　[中文指南](#中文指南)
 
 <table>
-<tr><td colspan="2" align="center"><b>006 · GitHub contribution calendar / 年度贡献墙</b><br>
+<tr>
+<td align="center" width="50%"><b>007 · My Git Year / 我的开发年报</b><br>
+<a href="https://www.starshoreai.com/motion/year/"><img src="year/preview.gif" width="288" alt="My Git Year · simulated data"></a><br>
+<a href="https://www.starshoreai.com/motion/year/">Try demo · 试做</a> · <a href="#git-recap">Setup · 使用指南</a> · <a href="year/year.js">Code · 源码</a></td>
+<td width="50%" align="center"><b>006 · GitHub contribution calendar / 年度贡献墙</b><br>
 <a href="https://www.starshoreai.com/motion/contributions/"><img src="contributions/preview.gif" width="288" alt="GitHub 贡献墙模拟数据"></a><br>
 <a href="https://www.starshoreai.com/motion/contributions/">Try demo · 试播示例</a> · <a href="#local-calendar-setup">Use your data · 本地查询</a> · <a href="contributions/calendar.js">Code · 源码</a></td></tr>
 <tr>
@@ -18,6 +22,20 @@ Create a 12-second WebM in desktop Chrome. Pick a template, change the words, an
 </tr>
 </table>
 
+## Git recap
+
+Open [My Git Year](https://www.starshoreai.com/motion/year/) and choose **English**. Try the sample, switch the soundtrack on or off, then export a 12-second WebM or a PNG card. To use your own data, review and save [summarize.py](year/summarize.py). Run it from a trusted Git checkout using Python 3.10+ and Git. Adjust the paths and year.
+
+在可信的本地 Git 仓库目录运行已检查的脚本，按实际位置和年份调整。将生成的 JSON 导入年报编辑器，可切换中英文、配乐、导出视频或保存图片。
+
+```sh
+python3 ~/Downloads/summarize.py 2026 > ~/Downloads/year.json
+```
+
+Only non-merge commits reachable from HEAD matching your configured author email count. Hours use author local time. File counts include deletions and count renames as delete plus add. Shallow clones can miss history. The editor processes the JSON locally.
+
+仅统计当前 HEAD 历史中作者邮箱匹配 git user.email 的非合并提交。按作者当地时间统计，浅克隆可能缺少历史。按扩展名统计匹配文件的改动次数，含删除，重命名算删增。汇总含日期、时段和文件类型计数，仅在浏览器本地处理。
+
 ## Local calendar setup
 
 Open `contributions/index.html` to export a simulated calendar offline. For real counts, run `python3 run_calendar.py` from the project root with Python 3.10+ and curl. Open http://127.0.0.1:19650/contributions/ on the same computer. Stop with Ctrl+C. Keep this helper local. Each process allows 10 upstream requests per rolling minute and two at once. Cached calendars remain available for five minutes. A GitHub 429 pauses new upstream requests for one minute.
@@ -26,7 +44,7 @@ Open `contributions/index.html` to export a simulated calendar offline. For real
 
 ## Try it in desktop Chrome
 
-The editor is in Chinese. Click any animation above to open it.
+The Git recap supports English and Chinese. Other editors use Chinese. Click any animation above to open it.
 
 - **Letter** — Write two lines and press 从头播放 to hear the soundtrack. Uncheck the music option for a silent export.
 - **Product teaser** — Replace the product name, question, benefit and call to action. Check the URL in the final frame.
@@ -38,7 +56,7 @@ To work offline, unzip the whole project and open `gallery/index.html`. Keep the
 
 ## 中文指南
 
-点击上方动图就能开始。也可以下载源码，完整解压后用新版桌面 Chrome 打开 `gallery/index.html`。5 款模板均可免登录试做。真实日历需通过本机服务查询 GitHub，视频在浏览器本地生成。
+点击上方动图就能开始。也可以下载源码，完整解压后用新版桌面 Chrome 打开 `gallery/index.html`。6 款模板均可免登录试做。真实日历需通过本机服务查询 GitHub，视频在浏览器本地生成。
 
 - **碎纸来信**　写两行给未来的自己，点「从头播放」试听。取消配乐后导出静音版。
 - **新品预告**　换上自己的产品名、开场问题、卖点和行动提示，拖到第 10 秒检查网址。
