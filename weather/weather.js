@@ -30,8 +30,9 @@ for(const [city] of cities){
  button.onclick=()=>{el('city').value=city;el('city').dispatchEvent(new Event('input',{bubbles:true}))};
  el('cities').append(button)
 }
-const landscapes=new Map([['杭州',westLakePNG],['东京',tokyoPNG],['巴黎',parisPNG]]);
-const sheets=new Map();
+const landscapes=new Map([['杭州','hangzhou'],['东京','tokyo'],['巴黎','paris']]);
+const sheets=new Map(),pending=new Set(),failed=new Set();
+let importing=false;
 let custom=null;
 function cityKey(){return cityInfo()?.[0]||field('city').toLowerCase()}
 function artwork(){
@@ -48,14 +49,14 @@ el('art').onchange=async e=>{
   status.textContent='请选择不超过 10 MB 的 PNG、JPEG 或 WebP。';return
  }
  const url=URL.createObjectURL(file),image=new Image();
- el('art').disabled=el('save').disabled=el('reset').disabled=true;
+ importing=true;el('art').disabled=el('save').disabled=el('reset').disabled=true;
  try{
   image.src=url;await image.decode();
   if(image.naturalWidth*image.naturalHeight>20000000)throw Error();
   if(cityKey()!==key){status.textContent='城市已切换，请重新选择图片。';return}
   custom={key,image};refreshScene()
  }catch{status.textContent='图片无法读取，请换用有效的 2000 万像素以内图片。'}
- finally{URL.revokeObjectURL(url);el('art').disabled=el('save').disabled=el('reset').disabled=false}
+ finally{URL.revokeObjectURL(url);el('art').disabled=el('save').disabled=el('reset').disabled=false;importing=false;ensureLandscape()}
 };
 el('removeArt').onclick=()=>{custom=null;refreshScene()};
 document.querySelector('form').addEventListener('reset',()=>{custom=null});
@@ -244,10 +245,11 @@ form.addEventListener('input',syncSeason,true);
 form.addEventListener('reset',()=>queueMicrotask(()=>{previous=3;autoNote=presets[3][2];syncSeason()}));
 mount('weather',['city','date','temp','note'],{});
 function promptText(){
+ ensureLandscape();
  const info=cityInfo(),place=info?.[1];
  el('removeArt').hidden=!custom;
  el('artStatus').textContent=custom?'已导入 · '+custom.key:'';
- el('scene').textContent=custom?.key===cityKey()?'当前场景 · 本地导入图':landscapes.has(cityKey())?(artwork()?'AI 插画 · '+cityKey()+field('season')+'景 · 地标示意':'插画未就绪 · 通用小镇'):place?'当前地标 · '+place+'（示意）':'当前场景 · 通用河畔小镇';
+ el('scene').textContent=custom?.key===cityKey()?'当前场景 · 本地导入图':landscapes.has(cityKey())?(artwork()?'AI 插画 · '+cityKey()+field('season')+'景 · 地标示意':failed.has(cityKey())?'插画加载失败，暂时无法导出':'正在加载插画…'):place?'当前地标 · '+place+'（示意）':'当前场景 · 通用河畔小镇';
  for(const button of el('cities').children)button.setAttribute('aria-pressed',String(button.textContent===info?.[0]));
  el('feedback').textContent='';
  el('prompt').value=field('city')?'为「'+field('city')+'」绘制一座独立的等距微缩城市景观，'+(place?'突出'+place:'选当地最具辨识度的两处地标')+'，表现'+(landscapes.has(cityKey())?field('season')+'季':'')+field('sky')+'，保留当地建筑、街道与自然风貌。手工黏土质感，柔和日光，精细立体。横版 3:2，完整小岛居中，四周少量留白，透明背景 PNG。不要天空、文字、天气符号或边框。':'';
@@ -256,9 +258,30 @@ promptText();document.querySelector('form').addEventListener('input',promptText)
 document.querySelector('form').addEventListener('reset',()=>queueMicrotask(promptText));
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').value);el('feedback').textContent='已复制'}catch{el('prompt').select();el('feedback').textContent='文字已选中，请手动复制。'}}
 
-for(const [city,src] of landscapes){
- const sheet=new Image();
- sheets.set(city,sheet);
- sheet.onload=()=>{if(cityKey()===city&&!el('save').disabled)refreshScene()};
- sheet.src=src;
+
+function ensureLandscape(){
+ const city=cityKey(),key=landscapes.get(city);
+ const waiting=!!key&&!artwork();
+ el('save').disabled=importing||waiting;
+ el('retry').hidden=!waiting||!failed.has(city);
+ if(!waiting||pending.has(city)||failed.has(city))return;
+ pending.add(city);
+ const script=document.createElement('script');
+ script.src='inputs/'+key+'.js';
+ script.onerror=()=>finishLandscape(city,null);
+ document.head.append(script)
 }
+function finishLandscape(city,image){
+ pending.delete(city);
+ if(image)sheets.set(city,image);else failed.add(city);
+ if(city===cityKey()&&custom?.key!==city)refreshScene()
+}
+function loadLandscape(key,src){
+ const city=[...landscapes.keys()].find(c=>landscapes.get(c)===key);
+ if(!pending.has(city))return;
+ const image=new Image();
+ image.onload=()=>finishLandscape(city,image);
+ image.onerror=()=>finishLandscape(city,null);
+ image.src=src
+}
+el('retry').onclick=()=>{failed.delete(cityKey());refreshScene()};

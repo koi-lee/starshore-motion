@@ -2,6 +2,8 @@
 
 [Try the reading editor · 在线制作阅读书塔](https://www.starshoreai.com/motion/?utm_source=github&utm_medium=referral&utm_campaign=reading_003&utm_content=readme) · [Download ZIP · 下载源码](https://github.com/koi-lee/starshore-motion/archive/refs/heads/main.zip)
 
+[作品库 · Gallery](gallery/index.html) · 下载解压后打开 `gallery/index.html`，选择案例。天气卡按城市读取本地 WebP 插画，请保留完整的 `weather/inputs/` 目录。
+
 ## 004 · Seasonal city postcards · 四季城市天气卡
 
 ![Paris in autumn, from daylight to dusk · 巴黎秋景实录](weather/preview.gif)

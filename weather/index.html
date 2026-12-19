@@ -7,12 +7,12 @@ select,textarea{box-sizing:border-box;width:100%;border:1px solid #cbd4ca;border
 #manual{font-size:14px}dialog{border:0;background:#fcfbf6;border-radius:16px;width:min(92vw,430px)}dialog::backdrop{background:#102521b8}video{width:100%;max-height:70vh;display:block;margin-top:10px}
 [hidden]{display:none!important}
 </style>
-<header><a href="../index.html">← 阅读书塔</a><small>004　/　CITY WEATHER</small></header>
+<header><a href="../index.html">← 阅读书塔</a><a href="../gallery/index.html">全部作品 ↗</a></header>
 <main><figure><canvas width="864" height="1080" aria-label="微缩城市天气卡预览"></canvas><nav><button id="play">播放</button><input aria-label="播放进度" type="range" min="0" max="12" step=".01" value="1.7" id="seek"><span id="clock"></span></nav></figure>
 <section><small>历史热门案例　/　12 秒　/　4:5</small><h1>把天气做成城市明信片</h1>
 <aside><a href="https://x.com/PavolRusnak/status/1995165498774802607" target="_blank" rel="noreferrer">布拉格示例帖 ↗</a><br>原帖用 Nano Banana Pro 生成静态城市图。这里用代码画了一座河畔小镇，加上行船、流云和天气变化。</aside>
 <p>杭州、东京、巴黎可切换四季，选飘雪会切换到冬景。其他城市可导入自己的城市图。播放可看暮色与灯火，天气手动填写。</p>
-<div id="cities" style="display:flex;gap:6px;flex-wrap:wrap"></div><p id="scene" role="status"></p>
+<div id="cities" style="display:flex;gap:6px;flex-wrap:wrap"></div><button id="retry" hidden>重新加载插画</button><p id="scene" role="status"></p>
 <details style="margin-bottom:14px"><summary>制作自己的 AI 城市景观</summary>
 <p>先在下方填写城市。复制提示词到 <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">ChatGPT ↗</a> 或其他图像工具生成图片，再保存并导入。外部工具可能收费。</p>
 <textarea id="prompt" readonly aria-label="城市景观提示词"></textarea><button id="copy">复制提示词</button><p id="feedback" role="status"></p>
@@ -33,4 +33,4 @@ select,textarea{box-sizing:border-box;width:100%;border:1px solid #cbd4ca;border
 <details><summary>来源、复现步骤与成本</summary>
 <p>① 将街区、河流和房屋投影为菱形小岛。② 三座城市按季节换图，天气控制天空和雨雪，导入图保持原样。③ 导出画布，输出 864 × 1080 WebM。预览与导出不调用付费接口，不含开发时间及设备成本。外部模型可能另计费。</p>
 <p>保留了城市、天气与微缩构图。地标为简化插画，周边街区为虚构场景。未读取定位或复用原帖图像。本站导出仅含本地插画。</p></details></section></main>
-<script src="export.js"></script><script src="player.js"></script><script src="inputs/hangzhou.js"></script><script src="inputs/cities.js"></script><script src="dusk.js"></script><script src="weather.js"></script></html>
+<script src="export.js"></script><script src="player.js"></script><script src="dusk.js"></script><script src="weather.js"></script></html>
